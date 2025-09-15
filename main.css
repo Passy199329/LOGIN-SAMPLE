@@ -1,0 +1,54 @@
+:root{
+  --bg:#f87573; /* coral */
+  --card:#ffffff;
+  --muted: rgba(255,255,255,0.85);
+  --accent: #5b3bd4; /* purple */
+  --cta: #2fd07f; /* green */
+  --shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;color:#fff}
+
+/* subtle repeating pattern using radial gradients to mimic icons */
+body{
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(transparent 40px, rgba(255,255,255,0.02) 40px);
+  background-size: 80px 80px, 100% 80px;
+  display:flex;align-items:center;justify-content:center;padding:40px;
+}
+
+.container{max-width:1100px;width:100%;display:grid;grid-template-columns:1fr 420px;gap:40px;align-items:center}
+
+.left{
+  padding-left:30px;
+}
+.eyebrow{font-weight:600;opacity:0.95;display:inline-block;margin-bottom:12px}
+h1{font-size:48px;line-height:1.05;margin:0 0 18px;font-weight:800;letter-spacing:-0.5px}
+p.lead{max-width:520px;color:rgba(255,255,255,0.95);font-weight:400;opacity:0.95}
+
+/* Card */
+.card-wrap{display:flex;flex-direction:column;align-items:center}
+.ribbon{background:linear-gradient(180deg,var(--accent),#6d4de6);padding:10px 20px;border-radius:6px;color:#fff;font-weight:700;box-shadow:var(--shadow);margin-bottom:18px}
+
+.card{
+  width:100%;background:var(--card);color:#333;border-radius:8px;padding:26px;box-shadow:var(--shadow);position:relative
+}
+form{display:flex;flex-direction:column;gap:14px}
+.input{padding:14px 16px;border:1px solid #e6e6e6;border-radius:6px;font-size:14px}
+.input:focus{outline:none;box-shadow:0 0 0 3px rgba(91,59,212,0.08);border-color:#d6cfff}
+
+.cta{background:var(--cta);color:#fff;padding:14px;border-radius:6px;border:none;font-weight:700;cursor:pointer;font-size:15px;margin-top:6px}
+.terms{font-size:12px;color:#888;margin-top:10px;text-align:center}
+
+/* small note under card */
+.small-note{font-size:12px;color:rgba(0,0,0,0.45);text-align:center;margin-top:10px}
+
+/* responsive */
+@media (max-width:980px){
+  .container{grid-template-columns:1fr;gap:30px}
+  .left{text-align:center;padding:0}
+  h1{font-size:36px}
+  .card-wrap{order:-1}
+}
